@@ -3,76 +3,109 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>br-br</title>
-  <meta name="description" content="A ultra-minimal portfolio template for an architecture / design studio." />
-  <!-- Fonts: ensure correct loading -->
+  <title>Bric-Brac — architecture, research, bricolage</title>
+  <meta name="description" content="Bric-Brac is an architecture and design studio in Tallinn, Estonia, working across space, object and experiment." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Link previews (WhatsApp, Instagram, Slack…). Add og:image once the site has its final address. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bric-Brac" />
+  <meta property="og:description" content="Architecture + Research + Bricolage. Studio in Tallinn, Estonia." />
+
+  <!-- Fonts: one request for both families -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&family=Funnel+Sans&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg: #ffffff;
       --fg: #111111;
       --muted: #6b6b6b;
+      --line: #e9e9e9;
+      --space: #0377fc;
+      --object: #ad0303;
+      --experiment: #fcba03;
       --maxw: 1100px;
       --gutter: 20px;
+      --gap: 28px;
     }
     *{box-sizing:border-box}
     html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:16px/1.35 'Funnel Sans', sans-serif}
     a{color:inherit;text-decoration:none}
-    a:focus{outline:2px dotted var(--fg);outline-offset:3px}
+    a:focus-visible,.tagline-word:focus-visible,.brand:focus-visible{outline:2px dotted var(--fg);outline-offset:3px}
+    button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
 
     /* Header */
-    header{max-width:var(--maxw);margin:36px auto 24px;padding:0 var(--gutter);display:flex;align-items:flex-start;justify-content:space-between}
-    .brand{font-family:'Coral Pixels', cursive;font-size:33px;letter-spacing:0.2px;cursor:pointer;transition:opacity .3s ease}
+    header{max-width:var(--maxw);margin:36px auto 24px;padding:0 var(--gutter);display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+    .brand{font-family:'Coral Pixels', cursive;font-size:33px;letter-spacing:0.2px;line-height:1}
     nav{display:flex;gap:16px;flex-wrap:wrap}
-    nav a{font-size:16px;opacity:0.85;font-family:'Funnel Sans', sans-serif}
+    nav a{font-size:16px;opacity:0.85}
     nav a:hover{opacity:1}
 
-    /* Tagline */
-    .tagline-row{max-width:var(--maxw);margin:0 auto 28px;padding:0 var(--gutter);color:var(--muted);font-size:16px;font-family:'Funnel Sans', sans-serif}
+    /* Tagline / filters */
+    .tagline-row{max-width:var(--maxw);margin:0 auto 28px;padding:0 var(--gutter);font-size:16px}
     .tagline-content{display:flex;align-items:center;width:100%}
-    .tagline-fill{flex:1;height:1px;background:var(--muted);margin:4px 0 0 0}
-    .tagline-word{white-space:nowrap;padding:4px 16px;cursor:pointer;transition:opacity .3s ease;display:flex;align-items:center;font-family:'Funnel Sans', sans-serif}
-    .tagline-space{color:#0377fc}
-    .tagline-object{color:#ad0303; margin-left:6px; margin-right:6px;}
-    .tagline-experiment{color:#fcba03}
+    .tagline-fill{flex:1;height:1px;background:var(--muted);margin:4px 0 0 0;min-width:12px}
+    .tagline-word{white-space:nowrap;padding:4px 16px;transition:opacity .3s ease}
+    .tagline-word:hover{opacity:.7}
+    .tagline-space{color:var(--space);padding-left:0}
+    .tagline-object{color:var(--object)}
+    .tagline-experiment{color:var(--experiment);padding-right:0}
 
-    /* Project card row */
-    .projects{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 60px;font-family:'Funnel Sans', sans-serif}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-    .project{display:block;border:2px dashed #e9e9e9;background:#fff;transition:opacity .3s ease, transform .06s ease;font-family:'Funnel Sans', sans-serif}
+    /* Project grid */
+    .projects{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 60px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+    .project{display:block;border:2px dashed var(--line);background:#fff;transition:opacity .3s ease, transform .06s ease}
     .project:active{transform:scale(0.995)}
     .thumb{aspect-ratio:1/1;width:100%;height:auto;display:block;object-fit:cover;background:#f3f3f3}
-    .meta{display:flex;align-items:flex-start;justify-content:space-between;padding:12px 12px 14px;border-top:2px dashed #e9e9e9}
-    .circle{width:16px;height:16px;border-radius:50%;display:inline-block;background:transparent;border:2px solid currentColor;position:relative;top:2px}
-    .circle.experiment{color:#fcba03}
-    .circle.object{color:#ad0303}
-    .circle.space{color:#0377fc} 
+    .meta{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 12px 14px;border-top:2px dashed var(--line)}
+    .circle{flex:none;width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid currentColor;position:relative;top:2px}
+    .circle.experiment{color:var(--experiment)}
+    .circle.object{color:var(--object)}
+    .circle.space{color:var(--space)}
 
-    /* Adjust sauna plan image positioning */
-    .thumb[src*="Kosk%20saun%20plaan%20final.png"] { object-position: center 35%; }
+    /* Fade states */
+    .fade{opacity:0;transition:opacity .35s ease}
+    .fade.show{opacity:1}
 
-    /* Lower the second sauna image by 60% */
-    .thumb[src*="DSCF9433.jpg"] { object-position: center 60%; }
+    /* Project info card */
+    .info-card{display:block;border:2px dashed var(--line);background:#fff;padding:16px;min-height:100%}
+    .info-card h4{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .info-card h4 .year{font-weight:normal;font-size:16px}
+    .info-card p{margin:0 0 6px;color:var(--muted)}
+    .info-card .credits{font-size:14px;color:var(--muted);display:block;margin-top:4px}
 
-    /* Shared visibility states */
-    .hidden {opacity:0; pointer-events:none;}
-    .fade{opacity:0; transition:opacity .35s ease}
-    .fade.show{opacity:1; transition:opacity .35s ease}
+    /* Info / contact */
+    .about{max-width:var(--maxw);margin:40px auto;padding:0 var(--gutter) 60px;color:var(--muted)}
+    .about h2{font-size:18px;margin:0 0 8px}
+    .about h3{font-size:16px;margin:22px 0 6px}
+    .about a{text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
+    .about a:hover{color:var(--fg)}
 
-    /* Gallery / info card */
-    .info-card{display:block;border:2px dashed #e9e9e9;background:#fff;padding:16px;min-height:100%;font-family:'Funnel Sans', sans-serif}
-    .info-card h4{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center;font-family:'Funnel Sans', sans-serif}
-    .info-card h4 .year{font-weight:normal;color:var(--fg);font-size:16px}
-    .info-card p{margin:0 0 6px;color:var(--muted);font-family:'Funnel Sans', sans-serif}
-    .info-card em,.info-card .credits{font-size:14px;color:var(--muted);display:block;margin-top:4px;font-style:normal;font-family:'Funnel Sans', sans-serif}
+    /* Tablet */
+    @media (max-width: 900px){
+      :root{--gap:20px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    /* Phone */
+    @media (max-width: 560px){
+      :root{--gutter:16px;--gap:16px}
+      header{margin:24px auto 18px}
+      .brand{font-size:28px}
+      .tagline-row{margin-bottom:20px}
+      .tagline-word{padding:4px 10px}
+      .grid{grid-template-columns:1fr}
+      .info-card{min-height:0}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .fade,.project,.tagline-word{transition:none}
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand" id="brand">Bric-Brac</div>
+    <a class="brand" id="brand" href="#" aria-label="Bric-Brac, show all projects">Bric-Brac</a>
     <nav>
       <a href="#info">info</a>
       <a href="#contact">contact</a>
@@ -80,193 +113,193 @@
   </header>
 
   <div class="tagline-row">
-    <div class="tagline-content">
-      <span class="tagline-word tagline-space" data-filter="space">Space</span>
+    <div class="tagline-content" role="group" aria-label="Filter projects">
+      <button type="button" class="tagline-word tagline-space" data-filter="space">Space</button>
       <div class="tagline-fill"></div>
-      <span class="tagline-word tagline-object" data-filter="object">Object</span>
+      <button type="button" class="tagline-word tagline-object" data-filter="object">Object</button>
       <div class="tagline-fill"></div>
-      <span class="tagline-word tagline-experiment" data-filter="experiment">Experiment</span>
+      <button type="button" class="tagline-word tagline-experiment" data-filter="experiment">Experiment</button>
     </div>
   </div>
 
   <main id="projects" class="projects">
-    <div class="grid" id="project-grid">
-      <a class="project" href="#p-085" data-category="experiment" data-project="p-085">
-        <img class="thumb" src="https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/DSCF9644.jpg" alt="Project 085 thumbnail" loading="lazy" />
-        <div class="meta"><span class="circle experiment"></span><span class="title">mangled material</span></div>
-      </a>
-
-      <a class="project" href="#p-079" data-category="object" data-project="p-079">
-        <img class="thumb" src="https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/IMG_4374.JPG" alt="Project 079 thumbnail" loading="lazy" />
-        <div class="meta"><span class="circle object"></span><span class="title">1ke4.1</span></div>
-      </a>
-
-      <a class="project" href="#p-094" data-category="space" data-project="p-094">
-        <img class="thumb" src="https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/DSCF9408.jpg" alt="Project 094 thumbnail" loading="lazy" />
-        <div class="meta"><span class="circle space"></span><span class="title">sauna.1</span></div>
-      </a>
-    </div>
+    <div class="grid" id="project-grid" aria-live="polite"></div>
   </main>
 
-  <section id="info" style="max-width:1100px;margin:40px auto;padding:0 20px 60px;color:#6b6b6b">
-    <h2 style="font-size:18px;margin:0 0 8px">info</h2>
+  <section id="info" class="about">
+    <h2>info</h2>
     <p>Architecture + Research + Bricolage</p>
 
-    <h3 style="font-size:16px;margin:22px 0 6px" id="contact">contact</h3>
+    <h3 id="contact">contact</h3>
     <p>
       <a href="mailto:sven.samyn@gmail.com">sven.samyn@gmail.com</a> ·
-      <a href="https://instagram.com" target="_blank" rel="noopener">instagram</a> ·
+      <a href="https://www.instagram.com/svensamyn/" target="_blank" rel="noopener">instagram</a> ·
       Tallinn, Estonia
     </p>
   </section>
 
   <script>
-    // --- Setup & state
-    const grid = document.getElementById('project-grid');
-    const originalGridHTML = grid.innerHTML;
-    let isExpanded = false; // track gallery state
+    // ---------------------------------------------------------------
+    // Where the optimised images live. Each image exists in two sizes:
+    //   <name>-1200.webp (grid) and <name>-2400.webp (sharp screens).
+    // If you host the images elsewhere (e.g. Cloudflare R2), upload the
+    // images/web folder there and change this one line.
+    // ---------------------------------------------------------------
+    const IMG_BASE = 'images/web/';
 
-    // Project galleries
+    // ---------------------------------------------------------------
+    // Projects. To add one, copy a block. The first image is the cover.
+    // An image can be a name, or { src, focus } where focus sets which
+    // part stays visible in the square crop (CSS object-position).
+    // ---------------------------------------------------------------
     const PROJECTS = {
+      'p-101': {
+        title: 'cabinet.1',
+        category: 'space',
+        year: '2026',
+        images: [
+          'cabinet-1-01',
+          'cabinet-1-02',
+          'cabinet-1-03',
+          'cabinet-1-05',
+          'cabinet-1-06'
+        ],
+        description: 'A site-specific shoe cabinet for an apartment, fitted between a wall and a staircase. The gap now has a small compartment for housekeeping things and a larger one housing three drawers for shoes.',
+        credits: '*Co-authors: Roger Laas, Gert Christjanson; Photos: Karmel Kull'
+      },
       'p-085': {
         title: 'mangled material',
         category: 'experiment',
+        year: '2021',
         images: [
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/DSCF9644.jpg',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/DSCF9657.jpg',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/Faili%20Scan_20211007%20(2).png%20koopia.png',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/Faili%20Scan_20211007%20(4).png%20koopia.png',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/Faili%20Scan_20211007.png%20koopia.png'
+          'mangled-material-01',
+          'mangled-material-02',
+          'mangled-material-03',
+          'mangled-material-04',
+          'mangled-material-05'
         ],
         description: 'Testing the limits of plywood, playing with tension and gravity.',
-        credits: '*Uni project; Tutor: Pavle Stamenović; Photos: Irma Holm',
-        year: '2021'
+        credits: '*Uni project; Tutor: Pavle Stamenović; Photos: Irma Holm'
       },
       'p-079': {
         title: '1ke4.1',
         category: 'object',
-        images: [
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/IMG_4374.JPG'
-        ],
-        description: 'The series 1ke4 aims to enhance discarded standardised objects/furniture by implementing other random elements or mesured additions.',
-        year: '2024'
+        year: '2024',
+        images: ['1ke4-1-01'],
+        description: 'The series 1ke4 aims to enhance discarded standardised objects/furniture by implementing other random elements or measured additions.'
       },
       'p-094': {
         title: 'sauna.1',
         category: 'space',
+        year: '2022',
         images: [
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/DSCF9408.jpg',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/DSCF9433.jpg',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/Kosk%20saun%20plaan%20final.png',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/Screen%20Shot%202025-06-15%20at%2015.24.57.png',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/_N5A6143.jpg',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/_N5A6330.jpg',
-          'https://pub-9957440768894ea4a5e532f5ff288297.r2.dev/images/DJI_0734.jpg'
+          'sauna-1-01',
+          { src: 'sauna-1-02', focus: 'center 60%' },
+          { src: 'sauna-1-03', focus: 'center 35%' },
+          'sauna-1-04',
+          'sauna-1-05',
+          'sauna-1-06',
+          'sauna-1-07'
         ],
-        description: 'Officialy named Klooga KOSK, this sauna is a communal project that seeks to connect the visitors with the surrounding waterscape. The roofs geometry directs rainwater towards the center of the complex which creates a natural shower for the visitors.',
-        credits: '*Uni project; Co-authors: Liis Sulger, Ward Ostyn; Tutors: Malle Jürgenson, Liina-Liis Pihu, Ülar Mark; Photos: Martin Siplane; Model photos: Irma Holm',
-        year: '2022'
+        description: 'Officially named Klooga KOSK, this sauna is a communal project that seeks to connect the visitors with the surrounding waterscape. The roof’s geometry directs rainwater towards the center of the complex, which creates a natural shower for the visitors.',
+        credits: '*Uni project; Co-authors: Liis Sulger, Ward Ostyn; Tutors: Malle Jürgenson, Liina-Liis Pihu, Ülar Mark; Photos: Martin Siplane; Model photos: Irma Holm'
       }
     };
 
+    // Order of the cards on the home page.
+    const HOME_ORDER = ['p-101', 'p-085', 'p-079', 'p-094'];
+
+    // --- Rendering helpers
+    const grid = document.getElementById('project-grid');
+    let isExpanded = false;
+
+    const SIZES = '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 360px';
+
+    function imgTag(image, alt, eager){
+      if (!image) return `<div class="thumb" role="img" aria-label="${alt}"></div>`;
+      const { src, focus } = typeof image === 'string' ? { src: image } : image;
+      const a = IMG_BASE + src;
+      const style = focus ? ` style="object-position:${focus}"` : '';
+      return `<img class="thumb" src="${a}-1200.webp" srcset="${a}-1200.webp 1200w, ${a}-2400.webp 2400w" sizes="${SIZES}" alt="${alt}"${style} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+    }
+
+    function cardHTML(key, idx){
+      const p = PROJECTS[key];
+      return `<a class="project" href="#${key}" data-category="${p.category}" data-project="${key}">
+  ${imgTag(p.images[0], `${p.title}, ${p.category} project, ${p.year}`, idx < 3)}
+  <div class="meta"><span class="circle ${p.category}"></span><span class="title">${p.title}</span></div>
+</a>`;
+    }
+
+    function homeHTML(category){
+      return HOME_ORDER
+        .filter(k => !category || PROJECTS[k].category === category)
+        .map(cardHTML).join('');
+    }
+
     function smoothReplace(newHTML, cb){
       const current = Array.from(grid.children);
-      if(current.length){
-        current.forEach(el => { el.classList.add('fade','show'); });
-        requestAnimationFrame(() => current.forEach(el => el.classList.remove('show')));
-        setTimeout(() => {
-          grid.innerHTML = newHTML;
-          const fresh = grid.querySelectorAll('.project, .info-card');
-          fresh.forEach(el => el.classList.add('fade'));
-          requestAnimationFrame(() => fresh.forEach(el => el.classList.add('show')));
-          if (typeof cb === 'function') cb();
-        }, 360);
-      } else {
+      const swap = () => {
         grid.innerHTML = newHTML;
         const fresh = grid.querySelectorAll('.project, .info-card');
         fresh.forEach(el => el.classList.add('fade'));
-        requestAnimationFrame(() => fresh.forEach(el => el.classList.add('show')));
+        requestAnimationFrame(() => requestAnimationFrame(() => fresh.forEach(el => el.classList.add('show'))));
         if (typeof cb === 'function') cb();
-      }
-    }
-
-    function getFilteredHTML(category){
-      const temp = document.createElement('div');
-      temp.innerHTML = originalGridHTML;
-      const cards = Array.from(temp.querySelectorAll('.project'))
-        .filter(p => p.dataset.category === category)
-        .map(p => p.outerHTML)
-        .join('');
-      return cards || originalGridHTML;
+      };
+      if (!current.length) return swap();
+      current.forEach(el => el.classList.add('fade', 'show'));
+      requestAnimationFrame(() => current.forEach(el => el.classList.remove('show')));
+      setTimeout(swap, 360);
     }
 
     function filterToCategory(category){
-      const html = getFilteredHTML(category);
-      smoothReplace(html, () => {
-        isExpanded = false;
-      });
+      const html = homeHTML(category) || homeHTML();
+      smoothReplace(html, () => { isExpanded = false; });
     }
 
-    document.querySelectorAll('.tagline-word').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        if (isExpanded) {
-          restoreOriginalGrid(() => filterToCategory(filter));
-        } else {
-          filterToCategory(filter);
-        }
-      });
-    });
-
-    document.getElementById('brand').addEventListener('click', () => {
-      restoreOriginalGrid();
-    });
-
-    function restoreOriginalGrid(after){
-      smoothReplace(originalGridHTML, () => {
-        isExpanded = false;
-        if (after) after();
-      });
+    function restoreOriginalGrid(){
+      smoothReplace(homeHTML(), () => { isExpanded = false; });
     }
 
-    function expandProject(projectKey){
-      const data = PROJECTS[projectKey];
-      if(!data){ return; }
-      const colorClass = data.category;
-
-      let html = '';
-      data.images.forEach((src, idx) => {
+    function expandProject(key){
+      const p = PROJECTS[key];
+      if (!p) return;
+      let html = p.images.map((image, idx) => {
         const meta = idx === 0
-          ? `<div class=\"meta\"><span class=\"circle ${colorClass}\"></span><span class=\"title\">${data.title}</span></div>`
-          : `<div class=\"meta\"><span class=\"circle ${colorClass}\"></span></div>`;
-        html += `
-<a class=\"project\" href=\"#${projectKey}\" data-category=\"${data.category}\">\n  <img class=\"thumb\" src=\"${src}\" alt=\"${data.title}\" loading=\"lazy\" />\n  ${meta}\n</a>`;
-      });
-      html += `
-<div class=\"info-card\">\n  <h4>${data.title}<span class=\"year\">${data.year}</span></h4>\n  <p>${data.description}</p>\n  ${data.credits ? `<div class=\"credits\">${data.credits}</div>` : ''}\n</div>`;
-
+          ? `<div class="meta"><span class="circle ${p.category}"></span><span class="title">${p.title}</span></div>`
+          : `<div class="meta"><span class="circle ${p.category}"></span></div>`;
+        return `<a class="project" href="#${key}" data-category="${p.category}">
+  ${imgTag(image, `${p.title}, image ${idx + 1} of ${p.images.length}`, idx < 3)}
+  ${meta}
+</a>`;
+      }).join('');
+      html += `<div class="info-card">
+  <h4>${p.title}<span class="year">${p.year}</span></h4>
+  <p>${p.description}</p>
+  ${p.credits ? `<div class="credits">${p.credits}</div>` : ''}
+</div>`;
       smoothReplace(html, () => { isExpanded = true; });
     }
+
+    // --- Events
+    document.querySelectorAll('.tagline-word').forEach(btn => {
+      btn.addEventListener('click', () => filterToCategory(btn.dataset.filter));
+    });
+
+    document.getElementById('brand').addEventListener('click', (e) => {
+      e.preventDefault();
+      restoreOriginalGrid();
+    });
 
     grid.addEventListener('click', (e) => {
       const card = e.target.closest('.project[data-project]');
       if (!card) return;
       e.preventDefault();
-      const key = card.dataset.project;
-      expandProject(key);
+      expandProject(card.dataset.project);
     });
 
-    (function selfTest(){
-      try{
-        console.assert(document.querySelectorAll('.tagline-word').length === 3, 'Expected 3 subject buttons');
-        console.assert(document.querySelectorAll('.project[data-project]').length === 3, 'Expected 3 header cards');
-        console.assert(typeof filterToCategory === 'function', 'filterToCategory should exist');
-        console.assert(typeof expandProject === 'function', 'expandProject should exist');
-        console.log('[self-test] OK');
-      }catch(e){
-        console.error('[self-test] failed', e);
-      }
-    })();
+    // --- First paint
+    grid.innerHTML = homeHTML();
   </script>
 </body>
 </html>
